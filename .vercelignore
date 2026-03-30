@@ -1,0 +1,4 @@
+# Ignore Dev Scripts and Data
+update_marquee.py
+.DS_Store
+*.sh
