@@ -1,426 +1,338 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>bluechip.social — Personal Branding, Engineered for Founders</title>
-    <meta name="description" content="bluechip.social is a boutique personal branding studio for founders. We craft your voice, grow your presence, and make sure the right people are listening — on X, LinkedIn, Substack, and Instagram.">
-    
+    <title>bluechip.social — Something's Brewing</title>
+    <meta name="description" content="We're doing something. We'll tell you when we're done.">
     <link rel="icon" type="image/png" href="/favicon.png">
-    
-    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS (CDN for development/no-build) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        premiumDark: '#05050A',
-                        premiumGray: '#0E0E14',
-                        textMuted: '#8C8C96',
-                        textBright: '#F3F4F6'
-                    }
-                }
-            }
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --indigo: #4F46E5;
+            --violet: #7B74E0;
+            --navy: #2C365E;
+            --dark: #05050A;
         }
-    </script>
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="index.css">
-    
-    <!-- GSAP & ScrollTrigger -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    
-    <!-- Rough Notation for Text Doodles -->
-    <script src="https://unpkg.com/rough-notation/lib/rough-notation.iife.js"></script>
-    <!-- Lenis smooth scroll -->
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+        html, body {
+            width: 100%; height: 100%;
+            background: var(--dark);
+            color: #F3F4F6;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Noise grain overlay ── */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Ambient glow ── */
+        .glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-1 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(79,70,229,0.18) 0%, transparent 70%);
+            top: -100px; left: -100px;
+            animation: drift1 12s ease-in-out infinite alternate;
+        }
+        .glow-2 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(123,116,224,0.12) 0%, transparent 70%);
+            bottom: -80px; right: -80px;
+            animation: drift2 15s ease-in-out infinite alternate;
+        }
+        @keyframes drift1 { to { transform: translate(60px, 80px); } }
+        @keyframes drift2 { to { transform: translate(-60px, -60px); } }
+
+        /* ── Main layout ── */
+        .stage {
+            position: relative; z-index: 1;
+            width: 100%; height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* ── SVG canvas ── */
+        .construction-svg {
+            width: min(340px, 80vw);
+            height: min(220px, 50vw);
+            margin-bottom: 3rem;
+            overflow: visible;
+        }
+
+        /* ── Scaffolding animation ── */
+        .bar { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.5s ease forwards; }
+        .bar-1 { animation-delay: 0.1s; }
+        .bar-2 { animation-delay: 0.25s; }
+        .bar-3 { animation-delay: 0.4s; }
+        .bar-4 { animation-delay: 0.55s; }
+        .bar-5 { animation-delay: 0.7s; }
+        .bar-6 { animation-delay: 0.85s; }
+        .bar-7 { animation-delay: 1s; }
+        .bar-8 { animation-delay: 1.15s; }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+
+        .blink-dot { animation: blink 1.2s ease-in-out infinite; }
+        .blink-dot-2 { animation: blink 1.2s 0.4s ease-in-out infinite; }
+        .blink-dot-3 { animation: blink 1.2s 0.8s ease-in-out infinite; }
+        @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.1; } }
+
+        .spin-gear { transform-origin: 180px 90px; animation: spin 8s linear infinite; }
+        .spin-gear-r { transform-origin: 228px 90px; animation: spin 6s linear infinite reverse; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .bob { animation: bob 3s ease-in-out infinite; }
+        @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+        /* ── wordmark ── */
+        .wordmark {
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            background: linear-gradient(to right, var(--indigo), var(--violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.3s ease forwards;
+        }
+
+        /* ── Headline ── */
+        .headline {
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: #fff;
+            max-width: 720px;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.5s ease forwards;
+        }
+        .headline em {
+            font-style: normal;
+            background: linear-gradient(to right, var(--indigo), var(--violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ── Subline ── */
+        .subline {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            font-weight: 300;
+            color: rgba(255,255,255,0.4);
+            line-height: 1.7;
+            max-width: 440px;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.7s ease forwards;
+        }
+
+        /* ── Email pill ── */
+        .email-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.65rem 1.4rem;
+            border: 1px solid rgba(79,70,229,0.3);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            transition: border-color 0.3s, color 0.3s;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.9s ease forwards;
+        }
+        .email-pill:hover {
+            border-color: rgba(79,70,229,0.8);
+            color: rgba(255,255,255,0.9);
+        }
+        .email-pill .dot {
+            width: 6px; height: 6px;
+            background: var(--indigo);
+            border-radius: 50%;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        /* ── Status ticker ── */
+        .status-bar {
+            position: fixed;
+            bottom: 2rem; left: 50%; transform: translateX(-50%);
+            display: flex; align-items: center; gap: 1rem;
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.2);
+            opacity: 0;
+            animation: fadeUp 0.8s 1.2s ease forwards;
+            white-space: nowrap;
+        }
+        .status-bar span { display: inline-block; width: 2rem; height: 1px; background: rgba(255,255,255,0.1); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Floating particles ── */
+        .particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0%   { opacity: 0; transform: translateY(0) scale(1); }
+            10%  { opacity: 1; }
+            90%  { opacity: 0.6; }
+            100% { opacity: 0; transform: translateY(-100vh) scale(0.3); }
+        }
+    </style>
 </head>
-<body class="bg-premiumDark text-textBright font-sans antialiased overflow-x-hidden relative gradient-bg">
-    
-    <!-- Ambient CSS Dust Layers -->
-    <!-- Replaced by Interactive Glow Spotlight -->
-    <div class="glow-spotlight hidden md:block"></div>
+<body>
 
-    <!-- Parallax Topography Background -->
-    <div class="fixed inset-0 z-0 pointer-events-none opacity-[0.04] flex items-center justify-center overflow-hidden mix-blend-screen" id="parallax-bg" style="will-change: transform;">
-        <svg viewBox="0 0 1000 1000" class="w-[250vw] h-[250vh] min-w-[2000px] topography-map" preserveAspectRatio="xMidYMid slice">
-            <g stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.8">
-                <!-- Outer contour loops -->
-                <path class="topo-path" d="M100,500 C150,300 350,200 500,200 C650,200 850,300 900,500 C950,700 800,900 600,950 C400,1000 50,700 100,500 Z" />
-                <path class="topo-path" d="M130,500 C180,330 360,240 500,240 C640,240 820,330 870,500 C920,670 780,860 600,910 C420,960 80,670 130,500 Z" />
-                <path class="topo-path" d="M160,500 C210,360 370,280 500,280 C630,280 790,360 840,500 C890,640 760,820 600,870 C440,920 110,640 160,500 Z" />
-                <path class="topo-path" d="M190,500 C240,390 380,320 500,320 C620,320 760,390 810,500 C860,610 740,780 600,830 C460,880 140,610 190,500 Z" />
-                <!-- Offset structure -->
-                <path class="topo-path" d="M300,200 C350,100 450,50 550,150 C650,250 800,400 750,550 C700,700 550,850 450,750 C350,650 250,300 300,200 Z" />
-                <path class="topo-path" d="M330,230 C370,140 460,90 540,180 C620,270 750,400 710,530 C670,660 540,790 460,710 C380,630 290,320 330,230 Z" />
-                <path class="topo-path" d="M360,260 C390,180 470,130 530,210 C590,290 700,400 670,510 C640,620 530,730 470,670 C410,610 330,340 360,260 Z" />
+    <!-- Ambient glows -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <!-- Floating particles (generated by JS) -->
+
+    <div class="stage">
+
+        <!-- SVG Construction Graphic -->
+        <svg class="construction-svg" viewBox="0 0 340 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+            <!-- Grid floor -->
+            <line class="bar bar-1" x1="10" y1="160" x2="330" y2="160" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+            <!-- Scaffolding structure -->
+            <!-- Verticals -->
+            <line class="bar bar-1" x1="60" y1="160" x2="60" y2="30"  stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+            <line class="bar bar-2" x1="120" y1="160" x2="120" y2="30" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+            <line class="bar bar-3" x1="180" y1="160" x2="180" y2="10" stroke="rgba(79,70,229,0.7)"    stroke-width="1.5"/>
+            <line class="bar bar-4" x1="240" y1="160" x2="240" y2="30" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+            <line class="bar bar-5" x1="300" y1="160" x2="300" y2="60" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+
+            <!-- Horizontals -->
+            <line class="bar bar-2" x1="60" y1="100" x2="300" y2="100" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+            <line class="bar bar-3" x1="60"  y1="60"  x2="240" y2="60"  stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+            <line class="bar bar-4" x1="120" y1="30"  x2="240" y2="30"  stroke="rgba(79,70,229,0.4)"   stroke-width="1"/>
+
+            <!-- Diagonals / cross bracing -->
+            <line class="bar bar-5" x1="60"  y1="100" x2="120" y2="60"  stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <line class="bar bar-5" x1="120" y1="100" x2="180" y2="60"  stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <line class="bar bar-6" x1="180" y1="100" x2="240" y2="60"  stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <line class="bar bar-6" x1="240" y1="100" x2="300" y2="60"  stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+            <!-- Active build zone highlight -->
+            <rect x="155" y="8" width="50" height="55" rx="2" fill="rgba(79,70,229,0.06)" stroke="rgba(79,70,229,0.3)" stroke-width="0.75" stroke-dasharray="3,3"/>
+
+            <!-- Helmet bob -->
+            <g class="bob">
+                <ellipse cx="180" cy="5" rx="12" ry="7" fill="rgba(234,179,8,0.9)"/>
+                <rect x="170" y="4" width="20" height="4" rx="1" fill="rgba(234,179,8,0.9)"/>
+                <rect x="168" y="7" width="24" height="2.5" rx="1" fill="rgba(180,130,0,0.9)"/>
             </g>
+
+            <!-- Gear 1 -->
+            <g class="spin-gear">
+                <circle cx="180" cy="90" r="10" stroke="rgba(79,70,229,0.6)" stroke-width="1.5" fill="none"/>
+                <circle cx="180" cy="90" r="3" fill="rgba(79,70,229,0.8)"/>
+                <line x1="180" y1="78" x2="180" y2="82" stroke="rgba(79,70,229,0.6)" stroke-width="2"/>
+                <line x1="180" y1="98" x2="180" y2="102" stroke="rgba(79,70,229,0.6)" stroke-width="2"/>
+                <line x1="168" y1="90" x2="172" y2="90" stroke="rgba(79,70,229,0.6)" stroke-width="2"/>
+                <line x1="188" y1="90" x2="192" y2="90" stroke="rgba(79,70,229,0.6)" stroke-width="2"/>
+            </g>
+
+            <!-- Blinking status nodes -->
+            <circle class="blink-dot"   cx="60"  cy="30"  r="3.5" fill="rgba(79,70,229,0.9)"/>
+            <circle class="blink-dot-2" cx="120" cy="30"  r="3.5" fill="rgba(123,116,224,0.9)"/>
+            <circle class="blink-dot-3" cx="180" cy="10"  r="4"   fill="rgba(234,179,8,1)"/>
+            <circle class="blink-dot"   cx="240" cy="30"  r="3.5" fill="rgba(123,116,224,0.9)"/>
+            <circle class="blink-dot-2" cx="300" cy="60"  r="3.5" fill="rgba(79,70,229,0.9)"/>
+
+            <!-- Progress bar at bottom -->
+            <rect x="60" y="170" width="240" height="3" rx="2" fill="rgba(255,255,255,0.05)"/>
+            <rect x="60" y="170" width="0"   height="3" rx="2" fill="url(#pg)">
+                <animate attributeName="width" from="0" to="180" dur="3s" fill="freeze" begin="1s"/>
+            </rect>
+            <defs>
+                <linearGradient id="pg" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%"   stop-color="#2C365E"/>
+                    <stop offset="100%" stop-color="#4F46E5"/>
+                </linearGradient>
+            </defs>
         </svg>
+
+        <p class="wordmark">bluechip.social</p>
+
+        <h1 class="headline">
+            We're fixing our<br><em>own story.</em>
+        </h1>
+
+        <p class="subline">
+            Turns out, even the cobblers sometimes need new shoes.<br>
+            Back very soon with something worth the wait.
+        </p>
+
+        <a class="email-pill" href="mailto:hello@bluechip.social">
+            <span class="dot"></span>
+            hello@bluechip.social
+        </a>
+
     </div>
-    
-    <!-- Custom Animated Cursor Elements -->
-    <div class="cursor-dot hidden md:block"></div>
-    <div class="cursor-outline hidden md:block"></div>
 
-    <!-- Main Content Wrapper -->
-    <main class="relative z-10">
-        
-        <section class="h-screen flex items-center justify-center text-center px-4" id="hero-section">
-            <h1 class="text-[18vw] md:text-[13vw] font-light leading-[0.85] tracking-tighter text-white mb-8 w-full max-w-none" id="hero-title" style="opacity: 0;">
-                It’s simple <br class="md:hidden" /><span id="hero-really" class="inline-block relative">really.</span>
-            </h1>
-        </section>
+    <p class="status-bar">
+        Status <span></span> Building in progress <span></span> Don't touch anything
+    </p>
 
-        <!-- Story Sections -->
-        <section class="py-16 md:min-h-[40vh] flex items-center justify-center px-6 mt-8 md:mt-16 w-full max-w-7xl mx-auto relative">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 w-full items-center relative z-10">
-                <div class="story-text">
-                    <p class="reveal-text t-setup mb-2">We're</p>
-                    <p class="reveal-text t-display">
-                        <span class="rough-target" data-type="strike-through" data-color="#ef4444">not an agency.</span>
-                    </p>
-                    <p class="reveal-text t-setup mt-3">Yes, everyone says that. <span style="color:rgba(255,255,255,0.6)">But we actually aren't.</span></p>
-                </div>
-                <div class="absolute inset-0 flex justify-center items-center opacity-[0.2] pointer-events-none z-0 md:relative md:flex md:justify-end md:opacity-60 md:z-auto md:pr-12 svg-complex">
-                    <svg class="w-64 h-64 md:w-80 md:h-80" viewBox="0 0 100 100">
-                        <g class="svg-spin-slow origin-center" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="0.5">
-                            <circle cx="50" cy="50" r="40" stroke-dasharray="4, 4" />
-                            <circle cx="50" cy="50" r="30" class="svg-spin-fast reverse origin-center" stroke-dasharray="10, 5" stroke="rgba(79,70,229,0.8)" />
-                            <circle cx="50" cy="50" r="20" />
-                            <polygon points="50,15 80,75 20,75" stroke-width="1" class="svg-morph-pulse" />
-                            <polygon points="50,85 20,25 80,25" stroke-width="1" class="svg-morph-pulse" stroke="rgba(79,70,229,0.8)" style="animation-delay: -1s;" />
-                        </g>
-                    </svg>
-                </div>
-            </div>
-        </section>
-
-        <!-- New: Your product is ready section -->
-        <section class="py-16 md:min-h-[50vh] flex items-center justify-center px-6 w-full max-w-7xl mx-auto relative">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 w-full items-center relative z-10">
-                <div class="absolute inset-0 flex justify-center items-center opacity-[0.2] pointer-events-none z-0 md:relative md:flex md:justify-start md:pl-12 md:opacity-60 md:z-auto md:order-first order-last svg-complex">
-                    <svg class="w-64 h-64 md:w-80 md:h-80" viewBox="0 0 100 100">
-                        <g fill="none" stroke-width="0.75">
-                            <circle cx="50" cy="50" r="8" stroke="rgba(255,255,255,0.9)" fill="rgba(255,255,255,0.05)" class="svg-pulse" />
-                            <circle cx="50" cy="50" r="20" stroke="rgba(79,70,229,0.5)" stroke-dasharray="2,3" class="svg-spin-slow origin-center" />
-                            <circle cx="50" cy="50" r="33" stroke="rgba(255,255,255,0.18)" stroke-dasharray="1,4" />
-                            <circle cx="50" cy="50" r="44" stroke="rgba(79,70,229,0.12)" stroke-dasharray="1,6" />
-                            <line x1="50" y1="3" x2="50" y2="10" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
-                            <line x1="50" y1="90" x2="50" y2="97" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
-                            <line x1="3" y1="50" x2="10" y2="50" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
-                            <line x1="90" y1="50" x2="97" y2="50" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
-                            <circle cx="83" cy="50" r="2.5" fill="rgba(79,70,229,0.9)" class="svg-pulse" style="animation-delay:-0.8s" />
-                        </g>
-                    </svg>
-                </div>
-                <div class="story-text">
-                    <p class="reveal-text t-setup mb-2">Your product is ready.</p>
-                    <p class="reveal-text t-display"><span class="rough-target" data-type="circle" data-color="#4F46E5" data-stroke-width="2">Your story</span><br>should be too.</p>
-                    <p class="reveal-text t-setup mt-3">We put the <span class="rough-target" data-type="underline" data-color="#eab308" data-stroke-width="2">founder's voice</span> at the centre of<br>every platform, every story, every conversation.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-16 md:min-h-[50vh] flex items-center justify-center px-6 w-full max-w-7xl mx-auto relative">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 w-full items-center relative z-10">
-                <div class="story-text">
-                    <p class="reveal-text t-setup mb-1">We're creators with</p>
-                    <p class="reveal-text t-display mb-4"><span class="rough-target" data-type="underline" data-color="#4F46E5" data-stroke-width="2">millions of followers</span>.</p>
-
-                    <p class="reveal-text t-setup mb-1">Communications professionals with</p>
-                    <p class="reveal-text t-display mb-4"><span class="rough-target" data-type="underline" data-color="#4F46E5" data-stroke-width="2">decades of experience</span>.</p>
-
-                    <p class="reveal-text t-setup mb-1">We have generated</p>
-                    <p class="reveal-text t-display" id="stretch-container"><span class="bg-gradient-to-r from-[#2C365E] to-[#4F46E5] bg-clip-text text-transparent font-medium">billi<span id="stretch-o">o</span>ns</span> of views for</p>
-                    <p class="reveal-text t-display mt-1"><span class="t-bright">hundreds of brands</span>.</p>
-                </div>
-                <div class="absolute inset-0 flex justify-center items-center opacity-[0.2] pointer-events-none z-0 md:relative md:flex md:justify-end md:pr-12 md:opacity-60 md:z-auto svg-complex">
-                    <svg class="w-64 h-64 md:w-80 md:h-80" viewBox="0 0 100 100">
-                        <g fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.5">
-                            <path class="svg-draw-continuous" d="M20,50 Q40,20 50,50 T80,50" />
-                            <path class="svg-draw-continuous" d="M20,60 Q40,30 50,60 T80,60" />
-                            <path class="svg-draw-continuous" d="M20,40 Q40,10 50,40 T80,40" stroke="rgba(79,70,229,0.8)" />
-                            <circle cx="50" cy="50" r="10" stroke-width="1" fill="rgba(0,0,0,0.5)" class="svg-pulse" />
-                            <circle cx="20" cy="50" r="4" fill="rgba(255,255,255,0.8)" />
-                            <circle cx="80" cy="50" r="4" fill="rgba(79,70,229,0.8)" />
-                            <circle cx="50" cy="50" r="3" fill="white" />
-                        </g>
-                    </svg>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-16 md:min-h-[80vh] flex items-center justify-center px-6 w-full max-w-7xl mx-auto relative">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 w-full items-center relative z-10">
-                <div class="absolute inset-0 flex justify-center items-center opacity-[0.2] pointer-events-none z-0 md:relative md:flex md:justify-start md:pl-12 md:opacity-60 md:z-auto md:order-first order-last svg-complex">
-                    <svg class="w-64 h-64 md:w-80 md:h-80" viewBox="0 0 100 100">
-                        <g class="svg-spin-slow origin-center" fill="none" stroke-width="1">
-                            <rect x="25" y="25" width="50" height="50" stroke="rgba(234,179,8,0.5)" class="svg-spin-fast reverse origin-center" />
-                            <rect x="35" y="35" width="30" height="30" stroke="rgba(255,255,255,0.8)" class="svg-spin-fast origin-center" />
-                            <line x1="10" y1="50" x2="90" y2="50" stroke="rgba(255,255,255,0.3)" />
-                            <line x1="50" y1="10" x2="50" y2="90" stroke="rgba(255,255,255,0.3)" />
-                            <circle cx="50" cy="50" r="4" fill="rgba(234,179,8,1)" class="svg-pulse" />
-                        </g>
-                    </svg>
-                </div>
-                <div class="story-text md:order-last">
-                    <p class="reveal-text t-setup mb-2">Now, we want to do it all</p>
-                    <p class="reveal-text t-display">
-                        <span class="rough-target pb-1" data-type="underline" data-color="#eab308" data-stroke-width="3">just for the founders.</span>
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-16 md:min-h-[50vh] flex items-center justify-center px-6 w-full max-w-7xl mx-auto relative">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 w-full items-center relative z-10">
-                <div class="story-text">
-                    <p class="reveal-text t-display">
-                        For the <span class="rough-target" data-type="circle" data-color="#4F46E5" data-stroke-width="2">1%</span> who refuse<br>to sound generic on<br><span class="t-bright">X, LinkedIn,<br>Substack, and Instagram.</span>
-                    </p>
-                </div>
-                <div class="absolute inset-0 flex justify-center items-center opacity-[0.2] pointer-events-none z-0 md:relative md:flex md:justify-end md:pr-12 md:opacity-60 md:z-auto svg-complex">
-                    <svg class="w-64 h-64 md:w-80 md:h-80" viewBox="0 0 100 100">
-                        <g fill="none" stroke-linecap="round" stroke-width="2">
-                            <path d="M10,50 L20,30 L30,70 L40,20 L50,80 L60,10 L70,90 L80,40 L90,60" stroke="rgba(255,255,255,0.3)" class="svg-draw-waveform" />
-                            <path d="M10,50 L20,40 L30,60 L40,30 L50,70 L60,20 L70,80 L80,45 L90,55" stroke="rgba(79,70,229,0.8)" class="svg-draw-waveform" style="animation-delay: -1.5s;" />
-                        </g>
-                    </svg>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-16 md:min-h-[50vh] flex items-center justify-center px-6 w-full max-w-7xl mx-auto relative">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 w-full items-center relative z-10">
-                <div class="absolute inset-0 flex justify-center items-center opacity-[0.2] pointer-events-none z-0 md:relative md:flex md:justify-start md:pl-12 md:opacity-60 md:z-auto md:order-first order-last svg-complex">
-                    <svg class="w-64 h-64 md:w-80 md:h-80" viewBox="0 0 100 100">
-                        <g class="svg-orbit-system origin-center">
-                            <circle cx="50" cy="50" r="35" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" />
-                            <circle cx="50" cy="50" r="25" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" />
-                            <circle cx="50" cy="50" r="15" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" />
-                            <circle cx="15" cy="50" r="2" fill="rgba(255,255,255,0.9)" class="svg-pulse" />
-                            <circle cx="85" cy="50" r="2" fill="rgba(255,255,255,0.9)" class="svg-pulse" style="animation-delay:-0.5s" />
-                            <circle cx="50" cy="15" r="2" fill="rgba(139,92,246,0.9)" class="svg-pulse" style="animation-delay:-1s" />
-                            <circle cx="50" cy="85" r="2" fill="rgba(139,92,246,0.9)" class="svg-pulse" style="animation-delay:-1.5s" />
-                            <circle cx="25" cy="50" r="2" fill="rgba(255,255,255,0.5)" />
-                            <circle cx="75" cy="50" r="2" fill="rgba(255,255,255,0.5)" />
-                            <circle cx="50" cy="25" r="2" fill="rgba(255,255,255,0.5)" />
-                            <circle cx="50" cy="75" r="2" fill="rgba(255,255,255,0.5)" />
-                            <circle cx="35" cy="50" r="1.5" fill="rgba(255,255,255,0.3)" />
-                            <circle cx="65" cy="50" r="1.5" fill="rgba(255,255,255,0.3)" />
-                            <circle cx="50" cy="35" r="1.5" fill="rgba(255,255,255,0.3)" />
-                            <circle cx="50" cy="65" r="1.5" fill="rgba(255,255,255,0.3)" />
-                            <circle cx="50" cy="50" r="4" fill="rgba(139,92,246,1)" />
-                        </g>
-                    </svg>
-                </div>
-                <div class="story-text">
-                    <p class="reveal-text t-setup mb-2">Scale is the enemy of quality.</p>
-                    <p class="reveal-text t-setup" style="margin-bottom:1.25rem">To ensure every piece of content feels special,</p>
-                    <p class="reveal-text t-display">
-                        we limit our roster to<br>
-                        <span class="bg-gradient-to-r from-[#2C365E] to-[#4F46E5] bg-clip-text text-transparent font-medium rough-target" data-type="box" data-color="#5A67D8">exactly 13 founders</span><br>at any point.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-16 md:min-h-[40vh] flex items-center justify-center px-6 w-full max-w-7xl mx-auto relative">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 w-full items-center relative z-10">
-                <div class="story-text">
-                    <p class="reveal-text t-setup mb-3">We don't use a cookie cutter.</p>
-                    <p class="reveal-text story-headline">
-                        We bake the<br>goddamn<br>
-                        <span class="bg-gradient-to-r from-[#2C365E] to-[#4F46E5] bg-clip-text text-transparent rough-target mt-1" data-type="underline" data-multiline="true" data-stroke-width="4" data-color="#5A67D8">wedding cake.</span>
-                    </p>
-                    <p class="reveal-text t-setup mt-4">We are <span style="color:rgba(255,255,255,0.7);font-weight:500;letter-spacing:0.02em">bluechip.social</span></p>
-                    <a href="team.html" class="reveal-text inline-flex items-center gap-2 mt-6 group/team" style="text-decoration:none">
-                        <span style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;background:linear-gradient(to right,#4F46E5,#7B74E0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0.75;transition:opacity 0.3s" class="group-hover/team:opacity-100">Meet the team</span>
-                        <span style="width:1.5rem;height:1px;background:linear-gradient(to right,#4F46E5,#7B74E0);opacity:0.4;display:inline-block;transition:width 0.4s,opacity 0.3s" class="group-hover/team:w-10 group-hover/team:opacity-80"></span>
-                    </a>
-                </div>
-                <div class="absolute inset-0 flex justify-center items-center opacity-[0.2] pointer-events-none z-0 md:relative md:flex md:justify-end md:pr-12 md:opacity-60 md:z-auto svg-complex">
-                    <svg class="w-64 h-64 md:w-80 md:h-80" viewBox="0 0 100 100">
-                        <g fill="none" stroke-width="1.5" stroke="rgba(255,255,255,0.5)" class="svg-vertical-bob">
-                            <path d="M20,70 L80,70 L80,80 L20,80 Z" stroke="rgba(236,72,153,0.8)" fill="rgba(236,72,153,0.1)" />
-                            <path d="M30,55 L70,55 L70,70 L30,70 Z" />
-                            <path d="M40,40 L60,40 L60,55 L40,55 Z" />
-                            <line x1="50" y1="40" x2="50" y2="25" stroke-dasharray="2,2" />
-                            <circle cx="50" cy="20" r="3" fill="rgba(255,255,255,0.9)" class="svg-pulse" />
-                        </g>
-                    </svg>
-                </div>
-            </div>
-        </section>
-
-        <!-- Brand Marquee Section (moved above form) -->
-        <section class="w-full py-8 overflow-hidden relative glass-pane z-20">
-            <div class="max-w-7xl mx-auto px-6 mb-8 text-left">
-                <p class="text-[10px] uppercase tracking-widest text-[#777] font-medium opacity-50">Brands that we've worked on behind the scenes:</p>
-            </div>
-            
-            <div class="relative w-full flex overflow-hidden" style="-webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); transform: translateZ(0);">
-                <!-- Infinite Translating Track -->
-                <div class="flex items-center gap-10 sm:gap-16 animate-[marqueeTrack_80s_linear_infinite] whitespace-nowrap min-w-max px-12 marquee-track">
-                    <!-- Set 1 -->
-                    <img src="./assets/logos/Vivo.png" alt="Vivo" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/amazon.png" alt="Amazon" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/audible.png" alt="Audible" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/bajaj_electricals.png" alt="Bajaj Electricals" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/bumble.png" alt="Bumble" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/citibank.png" alt="Citibank" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/coca_cola.png" alt="Coca Cola" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/fanta.png" alt="Fanta" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/flipkart.png" alt="Flipkart" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/gates_foundation.png" alt="Gates Foundation" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/google.png" alt="Google" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/harper_collins.png" alt="Harper Collins" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/jiohotstar.png" alt="Jiohotstar" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/johnsons_baby.png" alt="Johnsons Baby" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/loreal_paris.png" alt="Loreal Paris" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/mg_motors.png" alt="Mg Motors" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/nestle.png" alt="Nestle" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/netflix.png" alt="Netflix" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/nivea.png" alt="Nivea" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/nykaa.png" alt="Nykaa" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/panasonic.png" alt="Panasonic" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/sony.png" alt="Sony" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/swiggy.png" alt="Swiggy" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/tanishq.png" alt="Tanishq" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/titan.png" alt="Titan" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/warner_music.png" alt="Warner Music" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <!-- Set 2 -->
-                    <img src="./assets/logos/Vivo.png" alt="Vivo" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/amazon.png" alt="Amazon" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/audible.png" alt="Audible" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/bajaj_electricals.png" alt="Bajaj Electricals" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/bumble.png" alt="Bumble" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/citibank.png" alt="Citibank" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/coca_cola.png" alt="Coca Cola" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/fanta.png" alt="Fanta" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/flipkart.png" alt="Flipkart" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/gates_foundation.png" alt="Gates Foundation" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/google.png" alt="Google" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/harper_collins.png" alt="Harper Collins" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/jiohotstar.png" alt="Jiohotstar" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/johnsons_baby.png" alt="Johnsons Baby" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/loreal_paris.png" alt="Loreal Paris" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/mg_motors.png" alt="Mg Motors" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/nestle.png" alt="Nestle" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/netflix.png" alt="Netflix" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/nivea.png" alt="Nivea" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/nykaa.png" alt="Nykaa" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/panasonic.png" alt="Panasonic" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/sony.png" alt="Sony" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/swiggy.png" alt="Swiggy" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/tanishq.png" alt="Tanishq" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/titan.png" alt="Titan" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                    <img src="./assets/logos/warner_music.png" alt="Warner Music" class="h-7 md:h-8 object-contain grayscale opacity-[0.35] hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
-                </div>
-            </div>
-        </section>
-
-        <!-- Call to Action / Form Section -->
-        <section class="min-h-[80vh] flex items-center justify-center px-6 py-24 object-center relative">
-            
-            <!-- Subtle glow behind form -->
-            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-[500px] bg-indigo-500 opacity-[0.08] blur-[100px] rounded-full pointer-events-none"></div>
-
-            <div class="w-full max-w-2xl form-wrapper relative z-10 glass-pane p-8 md:p-12 rounded-2xl">
-                <div class="text-center mb-10">
-                    <p class="text-lg md:text-xl font-light text-textBright leading-relaxed tracking-wide">
-                        If you’re someone from the founder’s office or a founder yourself, please share your details. If it’s a good fit, we’ll get in touch with you.
-                    </p>
-                </div>
-
-                <form class="space-y-6" action="https://formspree.io/f/mykbknbe" method="POST">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div class="space-y-3 relative group">
-                            <label class="text-[11px] font-medium text-textMuted uppercase tracking-widest pl-1">Name</label>
-                            <input type="text" name="name" required class="w-full bg-[#0E0E14] border border-white/5 rounded-lg px-4 py-3.5 text-textBright placeholder:text-white/10 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all duration-300 shadow-sm" placeholder="Jane Doe">
-                        </div>
-                        <div class="space-y-3 relative group">
-                            <label class="text-[11px] font-medium text-textMuted uppercase tracking-widest pl-1">LinkedIn — URL or Username</label>
-                            <input type="text" name="linkedin" required class="w-full bg-[#0E0E14] border border-white/5 rounded-lg px-4 py-3.5 text-textBright placeholder:text-white/10 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all duration-300 shadow-sm" placeholder="linkedin.com/in/janedoe">
-                        </div>
-                    </div>
-
-                    <div class="space-y-3 relative group">
-                        <label class="text-[11px] font-medium text-textMuted uppercase tracking-widest pl-1">Company Website</label>
-                        <input type="text" name="website" required class="w-full bg-[#0E0E14] border border-white/5 rounded-lg px-4 py-3.5 text-textBright placeholder:text-white/10 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all duration-300 shadow-sm" placeholder="acme.com">
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div class="space-y-3 relative group">
-                            <label class="text-[11px] font-medium text-textMuted uppercase tracking-widest pl-1">Email ID</label>
-                            <input type="email" name="email" required class="w-full bg-[#0E0E14] border border-white/5 rounded-lg px-4 py-3.5 text-textBright placeholder:text-white/10 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all duration-300 shadow-sm" placeholder="founder@acme.com">
-                        </div>
-                        <div class="space-y-3 relative group">
-                            <label class="text-[11px] font-medium text-textMuted uppercase tracking-widest pl-1">Phone Number</label>
-                            <input type="tel" name="phone" required class="w-full bg-[#0E0E14] border border-white/5 rounded-lg px-4 py-3.5 text-textBright placeholder:text-white/10 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all duration-300 shadow-sm" placeholder="+1 (555) 000-0000">
-                        </div>
-                    </div>
-
-                    <div class="pt-8">
-                        <button type="submit" id="form-submit-btn" class="w-full relative overflow-hidden group/btn border border-white/10 text-white font-light text-base rounded-lg px-6 py-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-white/20 hover:-translate-y-0.5 bg-transparent hover:shadow-[0_8px_40px_-10px_rgba(79,70,229,0.4)]">
-                            <span class="absolute inset-0 bg-gradient-to-r from-[#1e1e2e] to-[#2C365E] opacity-0 group-hover/btn:opacity-100 transition-opacity duration-500 rounded-lg"></span>
-                            <span class="relative z-10 tracking-widest uppercase text-[13px] font-medium">Submit Request &rarr;</span>
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Success State (hidden by default) -->
-                <div id="form-success" class="hidden text-center py-8">
-                    <div class="w-16 h-16 rounded-full border border-white/10 flex items-center justify-center mx-auto mb-6">
-                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/></svg>
-                    </div>
-                    <p class="text-white text-xl font-light tracking-wide mb-2">We got it.</p>
-                    <p class="text-textMuted text-sm font-light">We’ll be in touch if it’s a good fit.</p>
-                </div>
-            </div>
-        </section>
-
-
-        <footer class="pt-24 pb-12 w-full flex flex-col items-center justify-center relative overflow-hidden" id="dynamic-footer">
-            
-            <div class="w-full text-center px-4 mb-8 relative group" id="footer-logo-container">
-                <!-- Base Muted Text -->
-                <h2 class="text-[14vw] md:text-[11vw] font-bold leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white/10 to-transparent select-none">
-                    bluechip<span class="text-white/5">.social</span>
-                </h2>
-                
-                <!-- Vibrant Reveal Mask overlayed exactly on top -->
-                <div class="absolute inset-0 flex justify-center items-center pointer-events-none opacity-0 transition-opacity duration-300"
-                     id="footer-reveal"
-                     style="clip-path: circle(0px at 50% 50%);">
-                    <h2 class="text-[14vw] md:text-[11vw] font-bold leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#2C365E] via-[#4F46E5] to-[#7B74E0] select-none drop-shadow-[0_0_80px_rgba(79,70,229,0.3)]">
-                        bluechip<span class="text-[#7B74E0]">.social</span>
-                    </h2>
-                </div>
-            </div>
-            <div class="flex flex-col items-center gap-5 z-10 mt-4">
-                <div class="inline-flex items-center gap-3 group/contact">
-                    <span class="text-[11px] uppercase tracking-widest text-textMuted font-medium">Get in touch</span>
-                    <span class="w-8 h-px bg-white/10 group-hover/contact:w-16 transition-all duration-500"></span>
-                    <a href="mailto:hello@bluechip.social" class="text-[11px] uppercase tracking-widest text-white/40 hover:text-white transition-colors duration-300 font-medium">hello@bluechip.social</a>
-                </div>
-                <div class="flex flex-col md:flex-row items-center gap-4">
-                    <p class="text-textMuted text-sm font-light">&copy; 2026 bluechip.social. All rights reserved.</p>
-                </div>
-            </div>
-        </footer>
-    </main>
-
-    <script src="script.js"></script>
+    <script>
+        // Spawn floating indigo particles
+        (function spawnParticles() {
+            const colours = ['rgba(79,70,229,', 'rgba(123,116,224,', 'rgba(44,54,94,'];
+            for (let i = 0; i < 18; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 4 + 1;
+                const col  = colours[Math.floor(Math.random() * colours.length)];
+                const dur  = Math.random() * 14 + 8;
+                const delay = Math.random() * 10;
+                const x    = Math.random() * 100;
+                p.style.cssText = `
+                    width:${size}px; height:${size}px;
+                    background:${col}${(Math.random()*0.5+0.3).toFixed(2)});
+                    left:${x}vw; bottom:-20px;
+                    animation: floatUp ${dur}s ${delay}s ease-in infinite;
+                `;
+                document.body.appendChild(p);
+            }
+        })();
+    </script>
 </body>
 </html>
